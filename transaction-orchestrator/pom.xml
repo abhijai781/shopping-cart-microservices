@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+</project>
+    </build>
+        </plugins>
+            </plugin>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <groupId>org.springframework.boot</groupId>
+            <plugin>
+        <plugins>
+    <build>
+    </dependencyManagement>
+        </dependencies>
+            </dependency>
+                <scope>import</scope>
+                <type>pom</type>
+                <version>2021.0.4</version>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <groupId>org.springframework.cloud</groupId>
+            <dependency>
+        <dependencies>
+    <dependencyManagement>
+    </dependencies>
+        </dependency>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+            <groupId>org.springframework.boot</groupId>
+        <dependency>
+        </dependency>
+            <artifactId>spring-cloud-starter-openfeign</artifactId>
+            <groupId>org.springframework.cloud</groupId>
+        <dependency>
+        </dependency>
+            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+            <groupId>org.springframework.cloud</groupId>
+        <dependency>
+        </dependency>
+            <scope>runtime</scope>
+            <artifactId>h2</artifactId>
+            <groupId>com.h2database</groupId>
+        <dependency>
+        </dependency>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+            <groupId>org.springframework.boot</groupId>
+        <dependency>
+        </dependency>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <groupId>org.springframework.boot</groupId>
+        <dependency>
+    <dependencies>
+    </properties>
+        <java.version>11</java.version>
+    <properties>
+    </parent>
+        <relativePath/> <!-- lookup parent from repository -->
+        <version>2.7.5</version>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <groupId>org.springframework.boot</groupId>
+    <parent>
+    <description>Transaction Orchestrator Service for Shopping Cart App</description>
+    <name>transaction-orchestrator</name>
+    <packaging>jar</packaging>
+    <version>0.0.1-SNAPSHOT</version>
+    <artifactId>transaction-orchestrator</artifactId>
+    <groupId>com.shoppingcart.orchestrator</groupId>
+    <modelVersion>4.0.0</modelVersion>
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+

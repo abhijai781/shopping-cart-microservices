@@ -1,0 +1,142 @@
+version: '3.8'
+
+services:
+  # Eureka Service Registry
+  eureka-server:
+    image: openjdk:11-jre-slim
+    container_name: eureka-server
+    working_dir: /app
+    ports:
+      - "8761:8761"
+    environment:
+      - SPRING_APPLICATION_NAME=eureka-server
+      - SERVER_PORT=8761
+    volumes:
+      - ./eureka-server/target/eureka-server-0.0.1-SNAPSHOT.jar:/app/app.jar
+    command: java -jar /app/app.jar
+    networks:
+      - shopping-network
+
+  # Product Service
+  product-service:
+    image: openjdk:11-jre-slim
+    container_name: product-service
+    working_dir: /app
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_APPLICATION_NAME=product-service
+      - SERVER_PORT=8081
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    volumes:
+      - ./product-service/target/product-service-0.0.1-SNAPSHOT.jar:/app/app.jar
+    command: java -jar /app/app.jar
+    depends_on:
+      - eureka-server
+    networks:
+      - shopping-network
+
+  # Order Service
+  order-service:
+    image: openjdk:11-jre-slim
+    container_name: order-service
+    working_dir: /app
+    ports:
+      - "8082:8082"
+    environment:
+      - SPRING_APPLICATION_NAME=order-service
+      - SERVER_PORT=8082
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    volumes:
+      - ./order-service/target/order-service-0.0.1-SNAPSHOT.jar:/app/app.jar
+    command: java -jar /app/app.jar
+    depends_on:
+      - eureka-server
+    networks:
+      - shopping-network
+
+  # Payment Service
+  payment-service:
+    image: openjdk:11-jre-slim
+    container_name: payment-service
+    working_dir: /app
+    ports:
+      - "8083:8083"
+    environment:
+      - SPRING_APPLICATION_NAME=payment-service
+      - SERVER_PORT=8083
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    volumes:
+      - ./payment-service/target/payment-service-0.0.1-SNAPSHOT.jar:/app/app.jar
+    command: java -jar /app/app.jar
+    depends_on:
+      - eureka-server
+    networks:
+      - shopping-network
+
+  # Transaction Orchestrator
+  transaction-orchestrator:
+    image: openjdk:11-jre-slim
+    container_name: transaction-orchestrator
+    working_dir: /app
+    ports:
+      - "8084:8084"
+    environment:
+      - SPRING_APPLICATION_NAME=transaction-orchestrator
+      - SERVER_PORT=8084
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    volumes:
+      - ./transaction-orchestrator/target/transaction-orchestrator-0.0.1-SNAPSHOT.jar:/app/app.jar
+    command: java -jar /app/app.jar
+    depends_on:
+      - eureka-server
+    networks:
+      - shopping-network
+
+  # Log Aggregator
+  log-aggregator:
+    image: openjdk:11-jre-slim
+    container_name: log-aggregator
+    working_dir: /app
+    ports:
+      - "8085:8085"
+    environment:
+      - SPRING_APPLICATION_NAME=log-aggregator
+      - SERVER_PORT=8085
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    volumes:
+      - ./log-aggregator/target/log-aggregator-0.0.1-SNAPSHOT.jar:/app/app.jar
+    command: java -jar /app/app.jar
+    depends_on:
+      - eureka-server
+    networks:
+      - shopping-network
+
+  # API Gateway
+  api-gateway:
+    image: openjdk:11-jre-slim
+    container_name: api-gateway
+    working_dir: /app
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_APPLICATION_NAME=api-gateway
+      - SERVER_PORT=8080
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    volumes:
+      - ./api-gateway/target/api-gateway-0.0.1-SNAPSHOT.jar:/app/app.jar
+    command: java -jar /app/app.jar
+    depends_on:
+      - eureka-server
+      - product-service
+      - order-service
+      - payment-service
+      - transaction-orchestrator
+      - log-aggregator
+    networks:
+      - shopping-network
+
+networks:
+  shopping-network:
+    driver: bridge
+
